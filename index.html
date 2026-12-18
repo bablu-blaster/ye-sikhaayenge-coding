@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-   
-   <!-- Open Graph / Social Media Meta Tags -->
+
+    <!-- Open Graph / Social Media Meta Tags -->
     <meta property="og:title" content="Academic Portal">
     <meta property="og:description" content="Unified access for faculty and students. Manage attendance, marks, and academic records seamlessly.">
     <meta property="og:image" content="https://avatars.githubusercontent.com/u/177772946?v=4">
@@ -17,7 +17,7 @@
     <title>Academic Portal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #000000;
@@ -35,166 +35,175 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
+
         body {
-            font-family: var(--font); background-color: var(--bg); color: var(--text-main);
-            min-height: 100svh; display: flex; flex-direction: column;
-            padding: 0; overflow-x: hidden; -webkit-font-smoothing: antialiased;
+            font-family: var(--font);
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
         .ambient-glow { display: none; }
 
         .glass-card {
-            width: 100%; max-width: 440px; margin: 0 auto;
-            padding: 4rem 1.5rem; background: transparent; border: none; box-shadow: none;
-            opacity: 0; transform: translateY(20px);
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            opacity: 0;
+            transform: translateY(20px);
             animation: fadeUp 0.6s forwards cubic-bezier(0.16, 1, 0.3, 1);
         }
-        
-        .login-container { margin: auto; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+
+        .login-container {
+            margin: auto;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
         .dashboard-container { margin: 0 auto auto; }
+        .dashboard-container.glass-card { max-width: 800px; padding: 4rem 1.5rem; }
 
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        .dashboard-container.glass-card { max-width: 800px; padding: 4rem 1.5rem; }
-
         .hidden { display: none !important; }
 
-        h1.main-title { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.04em; margin-bottom: 0.5rem; text-align: center; }
-        p.subtitle { color: var(--text-muted); font-size: 1.05rem; text-align: center; margin-bottom: 3rem; }
+        h1.main-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
 
         .toggle-container { margin-bottom: 2rem; }
-        .toggle-label { display: none; }
         .toggle-switch-wrapper {
-            display: flex; background: var(--surface); border-radius: 100px; padding: 4px; position: relative;
+            display: flex;
+            background: var(--surface);
+            border-radius: 100px;
+            padding: 4px;
+            position: relative;
         }
+
         .toggle-option {
-            flex: 1; padding: 0.75rem; border: none; background: transparent;
-            color: var(--text-muted); font-size: 0.9rem; font-weight: 500; cursor: pointer;
-            z-index: 2; position: relative; transition: var(--transition);
-            display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            z-index: 2;
+            position: relative;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
         }
+
         .toggle-option.active { color: #ffffff; font-weight: 600; }
         .toggle-option svg { width: 16px; height: 16px; }
+
         .toggle-slider {
-            position: absolute; top: 4px; left: 4px; width: calc(50% - 4px); height: calc(100% - 8px);
-            background: #636366; border-radius: 100px; z-index: 1;
-            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: calc(50% - 4px);
+            height: calc(100% - 8px);
+            background: #636366;
+            border-radius: 100px;
+            z-index: 1;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
             transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        .toggle-slider.faculty { transform: translateX(calc(100% + 0px)); }
+
+        .toggle-slider.faculty { transform: translateX(100%); }
 
         .input-group { position: relative; margin-bottom: 1rem; width: 100%; }
-        
+
         .md-input, .md-select-trigger {
-            width: 100%; background: var(--surface); border: none;
-            border-radius: var(--radius); padding: 1.8rem 1.2rem 0.6rem; color: var(--text-main);
-            font-size: 1.05rem; font-family: inherit; font-weight: 500; outline: none;
-            transition: var(--transition); appearance: none; min-height: 3.8rem;
+            width: 100%;
+            background: var(--surface);
+            border: none;
+            border-radius: var(--radius);
+            padding: 1.8rem 1.2rem 0.6rem;
+            color: var(--text-main);
+            font-size: 1.05rem;
+            font-family: inherit;
+            font-weight: 500;
+            outline: none;
+            transition: var(--transition);
+            appearance: none;
+            min-height: 3.8rem;
         }
-        .md-input:focus, .md-select-wrapper.open .md-select-trigger, .combobox-wrapper.open .md-input {
+
+        .md-input:focus,
+        .md-select-wrapper.open .md-select-trigger {
             background: var(--surface-hover);
         }
-        
+
         .input-label {
-            position: absolute; left: 1.2rem; top: 1.2rem; color: var(--text-muted);
-            font-size: 1rem; pointer-events: none; transition: var(--transition); z-index: 5;
+            position: absolute;
+            left: 1.2rem;
+            top: 1.2rem;
+            color: var(--text-muted);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: var(--transition);
+            z-index: 5;
         }
-        
-        .md-input:focus + .input-label, 
+
+        .md-input:focus + .input-label,
         .md-input:not(:placeholder-shown) + .input-label,
-        .md-select-wrapper.selected .input-label, 
-        .md-select-wrapper.open .input-label,
-        .combobox-wrapper:focus-within .input-label {
-            top: 0.5rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 500;
+        .md-select-wrapper.selected .input-label,
+        .md-select-wrapper.open .input-label {
+            top: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
         }
-        .input-group > .input-label { top: 1.2rem; left: 1.2rem; z-index: 5; }
-        .combobox-wrapper:focus-within ~ .input-label,
-        .combobox-wrapper .md-input:not(:placeholder-shown) ~ .input-label,
-        .input-group:focus-within > .input-label,
-        .input-group .md-input:not(:placeholder-shown) ~ .input-label { 
-            top: 0.5rem; font-size: 0.75rem; color: var(--text-muted); font-weight: 500;
-        }
-        
+
         .md-input::placeholder { color: transparent; }
-        .validation-message { 
-            color: var(--error); font-size: 0.85rem; font-weight: 500;
-            padding: 0.5rem 0.8rem 0; display: none;
+
+        .validation-message {
+            color: var(--error);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0.5rem 0.8rem 0;
+            display: none;
         }
-        .validation-message:not(:empty) { display: block; animation: fadeDown 0.3s ease; }
+
+        .validation-message:not(:empty) {
+            display: block;
+            animation: fadeDown 0.3s ease;
+        }
+
         @keyframes fadeDown {
             from { opacity: 0; transform: translateY(-5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .md-select-wrapper, .combobox-wrapper { position: relative; width: 100%; }
-        .md-select-trigger { cursor: pointer; display: flex; align-items: center; justify-content: flex-start; }
-        .md-select-trigger::after {
-            content: ''; width: 8px; height: 8px; border-right: 2.5px solid var(--text-muted);
-            border-bottom: 2.5px solid var(--text-muted); transform: translateY(-50%) rotate(45deg);
-            transition: var(--transition); position: absolute; right: 1.5rem; top: 50%;
-        }
-        .md-select-wrapper.open .md-select-trigger::after { transform: translateY(-50%) rotate(-135deg); }
-        
-        .md-select-options, .combobox-options {
-            position: absolute; top: calc(100% + 8px); left: 0; right: 0;
-            background: #2c2c2e; border: none;
-            border-radius: 16px; max-height: 220px; overflow-y: auto; z-index: 100;
-            opacity: 0; transform: translateY(-10px); visibility: hidden; transition: var(--transition);
-            padding: 0.5rem; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-        }
-        .md-select-wrapper.open .md-select-options, .combobox-wrapper.open .combobox-options {
-            opacity: 1; transform: translateY(0); visibility: visible;
-        }
-        .md-select-option, .combobox-option {
-            padding: 0.8rem 1rem; font-size: 1rem; font-weight: 500; border-radius: 12px; cursor: pointer; transition: background 0.2s;
-        }
-        .md-select-option:hover, .combobox-option:hover { background: #3a3a3c; }
-        .native-select { display: none; }
-
-        .md-filled-button {
-            width: 100%; background: var(--accent-bg); color: var(--accent-text); border: none;
-            padding: 1.2rem; border-radius: 16px; font-size: 1.1rem; font-weight: 600;
-            cursor: pointer; transition: var(--transition); display: flex; align-items: center;
-            justify-content: center; margin-top: 2.5rem;
-        }
-        .md-filled-button:hover { opacity: 0.9; transform: scale(0.98); }
-        .md-filled-button:active { opacity: 0.7; transform: scale(0.96); }
-        .md-filled-button:disabled { opacity: 0.5; cursor: not-allowed; }
-        
-        .md-text-button {
-            background: transparent; border: none; color: var(--accent); font-size: 0.95rem; font-weight: 500;
-            cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-            width: 100%; padding: 1rem; transition: opacity 0.2s;
-        }
-        .md-text-button:hover { opacity: 0.8; }
-        .md-text-button.cancel-btn { color: var(--error); }
-        .md-text-button svg { width: 18px; height: 18px; }
-
-        .student-fields, .faculty-fields { display: none; }
-        .student-fields.show, .faculty-fields.show { display: block; animation: fadeIn 0.3s; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        
-        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-        @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; gap: 0; } }
-
-        .manual-entry-section {
-            background: var(--surface); border-radius: 20px; padding: 1.5rem;
-            margin-top: 1rem;
-        }
-        .section-divider {
-            height: 1px; background: rgba(255,255,255,0.1); margin: 1.5rem 0 2rem; position: relative;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .section-divider span {
-            background: var(--surface); padding: 0 1rem; font-size: 0.8rem; color: var(--text-muted);
-            text-transform: uppercase; font-weight: 600; letter-spacing: 0.05em;
-        }
-
-        .saved-courses-section { margin-bottom: 1.5rem; }
+            
+-section { margin-bottom: 1.5rem; }
         .saved-courses-title { font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
         .saved-courses-title svg { width: 16px; height: 16px; }
         .saved-course-item {
